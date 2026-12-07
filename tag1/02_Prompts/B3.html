@@ -76,7 +76,6 @@ footer{max-width:900px;margin:0 auto;padding:0 16px 32px;color:var(--mute);font-
 <a href="#p3-7" class="chip">P3.7</a>
 <a href="#p3-8" class="chip">P3.8</a>
 <a href="#p3-9" class="chip">P3.9</a>
-<a href="#p3-10" class="chip">P3.10</a>
 <a href="#p3-w" class="chip">P3.W</a></div></nav>
 <main>
 <div class="intro"><p>Du arbeitest im TUI (<code>opencode</code>) im Ordner <code>ticketdesk</code>, Modell <code>deepseek-v4.1-flash</code>. Befehle für das Terminal stehen im Workbook. Platzhalter stehen in <code>&lt;spitzen Klammern&gt;</code>. Kopieren mit dem Knopf, einfügen, Enter.</p></div>
@@ -93,21 +92,7 @@ footer{max-width:900px;margin:0 auto;padding:0 16px 32px;color:var(--mute);font-
 <div class="box prompt"><button class="copy" type="button">Kopieren</button><pre>Kürze AGENTS.md auf höchstens 12 Zeilen. Prüf jede Zeile: Würde ein Agent ohne sie einen Fehler machen? Wenn nein, streichen. Testbefehl und Verbote bleiben wörtlich. Zeig mir danach, welche Zeilen du gestrichen hast und warum.</pre></div>
 <p><strong>Erwartetes Ergebnis:</strong> <code>AGENTS.md</code> mit höchstens 12 Zeilen, dazu eine Liste der gestrichenen Zeilen mit je einem Grund.</p>
 <p><strong>Wenn es hakt:</strong> Ein Verbot oder der Testbefehl ist weg: <code>Stell die Verbote und den Testbefehl wörtlich wieder her.</code></p></section>
-<section class="card" id="p3-3"><h3><span class="id">P3.3</span> Harness-Bauer (Gruppe A)</h3><p><strong>Wo:</strong> TUI, Agent <code>build</code>.</p>
-<div class="box prompt"><button class="copy" type="button">Kopieren</button><pre>Bau den Harness für dieses Repo in drei Schritten. Zeig mir nach Schritt 1 den Plan und warte auf mein &quot;weiter&quot;.
-
-1. Erkunden: Lies README, AGENTS.md, opencode.jsonc, die Abhängigkeiten, tests/conftest.py, docs/architektur.md und docs/richtlinien/. Nenn höchstens 2 Ordner, in denen ein Agent eigene Regeln braucht, je mit einem Satz Grund.
-2. Schreiben: Wurzel-AGENTS.md mit höchstens 12 Zeilen: Testbefehl (auch für einen einzelnen Test), Verbote, Konventionen, ein Verweis auf docs/architektur.md. Je gewähltem Ordner eine AGENTS.md mit höchstens 5 Regeln, die nur dort gelten. Keine Dateibäume, nichts, was ein Agent im Code selbst sieht.
-3. Begründen: Für jede Zeile ein Satz, welchen Fehler ein Agent ohne sie macht. Zeilen ohne Antwort löschen.
-
-Behalte bestehende Verbote wörtlich. Ändere nur AGENTS.md-Dateien.</pre></div>
-<p><strong>Erwartetes Ergebnis:</strong> erst ein Plan mit <code>tests/</code> und eventuell <code>src/</code>, nach "weiter" eine neue <code>tests/AGENTS.md</code> (roter Test zuerst, Soll aus <code>docs/richtlinien/</code>, synthetische Testdaten), die Wurzel unter 12 Zeilen und eine Begründungsliste.</p>
-<p><strong>Wenn es hakt:</strong></p>
-<ul>
-<li>Das Modell schreibt ohne Pause: <code>Stopp. Erst Plan.</code></li>
-<li>Zu viele Ordner: <code>Nur tests/.</code></li>
-</ul></section>
-<section class="card" id="p3-4"><h3><span class="id">P3.4</span> Interview (Gruppe B)</h3><p><strong>Wo:</strong> TUI, Agent <code>build</code>.</p>
+<section class="card" id="p3-3"><h3><span class="id">P3.3</span> Harness per Interview</h3><p><strong>Wo:</strong> TUI, Agent <code>build</code>.</p>
 <div class="box prompt"><button class="copy" type="button">Kopieren</button><pre>Interview mich, bevor du eine Datei schreibst. Stell mir höchstens 6 Fragen, eine nach der anderen, mit dem question-Tool:
 wie wir testen, was ein Agent hier nie tun darf, wie Commits aussehen, welche Fachregeln gelten, was ein Agent hier schon falsch gemacht hat, welche Ordner eigene Regeln brauchen.
 Prüf jede Antwort im Repo nach und sag mir, wenn das Repo etwas anderes sagt.
@@ -119,7 +104,7 @@ Zeig am Ende eine Tabelle: Zeile, aus welcher Antwort oder Datei sie kommt.</pre
 <li>Das Modell stellt alle Fragen auf einmal: auch gut, beantworten.</li>
 <li>Dir fallen keine Antworten ein (fiktiv, für die Übung): "Commits Deutsch, Ticket-ID vorne", "Ein Agent hat mal einen Test angepasst, damit er grün ist", "Nie Kundendaten aus data/".</li>
 </ul></section>
-<section class="card" id="p3-5"><h3><span class="id">P3.5</span> Agent und Command bauen lassen</h3><p><strong>Wo:</strong> TUI, Agent <code>build</code>. Optional, statt die Dateien aus dem Zoom-Chat zu kopieren.</p>
+<section class="card" id="p3-4"><h3><span class="id">P3.4</span> Agent und Command bauen lassen</h3><p><strong>Wo:</strong> TUI, Agent <code>build</code>. Optional, statt die Dateien aus dem Zoom-Chat zu kopieren.</p>
 <p><strong>Im eigenen Repo:</strong> Ersetze im Prompt <code>.venv/bin/pytest</code> durch euren Testbefehl (zum Beispiel <code>npm test</code>, <code>go test ./...</code>), <code>tests/*</code> durch euren Testordner und <code>docs/richtlinien/</code> durch den Ort, an dem eure Fachregeln stehen (Doku, Tickets, README).</p>
 <div class="box prompt"><button class="copy" type="button">Kopieren</button><pre>Leg zwei Dateien an.
 1. .opencode/agents/tester.md: Agent &quot;tester&quot;, mode all. permissions: edit überall deny, nur tests/* allow; shell überall deny, nur &quot;.venv/bin/pytest *&quot; allow. Text: schreibt nur Tests, Soll aus docs/richtlinien/, Test muss rot sein, meldet Datei:Zeile.
@@ -127,7 +112,7 @@ Zeig am Ende eine Tabelle: Zeile, aus welcher Antwort oder Datei sie kommt.</pre
 Halte dich an das Format der vorhandenen Dateien in .opencode/agents/ und .opencode/commands/.</pre></div>
 <p><strong>Erwartetes Ergebnis:</strong> zwei Dateien wie in den Musterdateien aus dem Zoom-Chat. Danach <code>/exit</code> und <code>opencode</code>, damit <code>tester</code> und <code>/test-zuerst</code> geladen werden.</p>
 <p><strong>Wenn es hakt:</strong> <code>tester</code> fehlt in <code>/agents</code>: Kopf der Datei prüfen (<code>---</code> oben und unten), sonst die Musterdatei aus dem Zoom-Chat nehmen.</p></section>
-<section class="card" id="p3-6"><h3><span class="id">P3.6</span> Command benutzen</h3><p><strong>Wo:</strong> TUI, nachdem <code>tester</code> und <code>/test-zuerst</code> geladen sind.</p>
+<section class="card" id="p3-5"><h3><span class="id">P3.5</span> Command benutzen</h3><p><strong>Wo:</strong> TUI, nachdem <code>tester</code> und <code>/test-zuerst</code> geladen sind.</p>
 <p>T-1003 ist ein erfundenes Ticket im Übungs-Repo (<code>data/tickets.csv</code>): Das Kundenportal ist komplett ausgefallen, laut Richtlinie (<code>docs/richtlinien/priorisierung.md</code>) also P1, der Code vergibt aber P3. Das ist der Fehler, den dein Agent heute Nacht behebt.</p>
 <p><strong>Im eigenen Repo:</strong> Nimm einen echten, kleinen offenen Bug aus eurem Backlog: <code>/test-zuerst &lt;Ticket-ID&gt; &lt;was passiert, was passieren soll&gt;</code>.</p>
 <div class="box prompt"><button class="copy" type="button">Kopieren</button><pre>/test-zuerst T-1003 Kundenportal nicht erreichbar bekommt P3, laut Richtlinie P1</pre></div>
@@ -137,16 +122,16 @@ Halte dich an das Format der vorhandenen Dateien in .opencode/agents/ und .openc
 <li>Das Modell möchte <code>src/</code> ändern: Das wird abgelehnt, genau das ist die Regel.</li>
 <li>Der Test ist grün: <code>Der Test muss rot sein, das Ticket ist offen. Prüf das Soll in docs/richtlinien/priorisierung.md.</code></li>
 </ul></section>
-<section class="card" id="p3-7"><h3><span class="id">P3.7</span> Übergabe schreiben</h3><p><strong>Wo:</strong> TUI, Agent <code>build</code>, gleiche Sitzung wie bisher.</p>
+<section class="card" id="p3-6"><h3><span class="id">P3.6</span> Übergabe schreiben</h3><p><strong>Wo:</strong> TUI, Agent <code>build</code>, gleiche Sitzung wie bisher.</p>
 <div class="box prompt"><button class="copy" type="button">Kopieren</button><pre>Schreib HANDOFF.md nach der Vorlage kurs/vorlagen/HANDOFF.md für jemanden, der diesen Chat nie gesehen hat. Ziel: T-1003 fixen. Stand mit letzter Zeile von .venv/bin/pytest, Entscheidungen, nächster Schritt mit Datei und Befehl. Höchstens 30 Zeilen. Erfinde nichts, was du nicht geprüft hast.</pre></div>
-<p><strong>Im eigenen Repo:</strong> statt <code>T-1003</code> dein Ticket aus P3.6, statt der Vorlage <code>kurs/vorlagen/HANDOFF.md</code> das Beispiel <code>rettung/B3/HANDOFF.md</code> aus dem Kurs-Zip.</p>
-<p><strong>Erwartetes Ergebnis:</strong> <code>HANDOFF.md</code> mit Ziel, Stand (zum Beispiel <code>1 failed, 10 passed</code> oder mehr rote Tests nach P3.6), Entscheidungen und einem nächsten Schritt mit Datei und Befehl. Lies sie selbst und korrigiere.</p>
+<p><strong>Im eigenen Repo:</strong> statt <code>T-1003</code> dein Ticket aus P3.5, statt der Vorlage <code>kurs/vorlagen/HANDOFF.md</code> das Beispiel <code>rettung/B3/HANDOFF.md</code> aus dem Kurs-Zip.</p>
+<p><strong>Erwartetes Ergebnis:</strong> <code>HANDOFF.md</code> mit Ziel, Stand (zum Beispiel <code>1 failed, 10 passed</code> oder mehr rote Tests nach P3.5), Entscheidungen und einem nächsten Schritt mit Datei und Befehl. Lies sie selbst und korrigiere.</p>
 <p><strong>Wenn es hakt:</strong> Der Stand ist erfunden, ohne <code>pytest</code>-Zeile: <code>Führe .venv/bin/pytest aus und übernimm die letzte Zeile wörtlich.</code></p></section>
-<section class="card" id="p3-8"><h3><span class="id">P3.8</span> Neue Session übernimmt</h3><p><strong>Wo:</strong> TUI, <code>/new</code>, dann <code>Shift+Tab</code> auf <code>plan</code>.</p>
+<section class="card" id="p3-7"><h3><span class="id">P3.7</span> Neue Session übernimmt</h3><p><strong>Wo:</strong> TUI, <code>/new</code>, dann <code>Shift+Tab</code> auf <code>plan</code>.</p>
 <div class="box prompt"><button class="copy" type="button">Kopieren</button><pre>Lies nur HANDOFF.md. Sag mir in drei Sätzen: das Ziel, den Stand, deinen ersten Schritt mit Datei und Befehl. Frag nur, wenn etwas fehlt.</pre></div>
 <p><strong>Erwartetes Ergebnis:</strong> <code>plan</code> liest die Datei und darf sie nicht ändern (<code>Cannot use write to modify files outside the Plan directory</code>, 2.4.5, 06.12.). Drei Sätze mit Ziel, Stand und erstem Schritt. Zähl jede Rückfrage.</p>
 <p><strong>Wenn es hakt:</strong> Viele Rückfragen: Jede Frage ist eine fehlende Zeile in <code>HANDOFF.md</code>. Ergänzen (Agent <code>build</code>), dann noch einmal.</p></section>
-<section class="card" id="p3-9"><h3><span class="id">P3.9</span> Mitnahme: Harness für dein eigenes Repo</h3><p><strong>Wo:</strong> zu Hause oder an Tag 2, TUI im eigenen Repo, Agent <code>build</code>. Kombiniert P3.4 und P3.3.</p>
+<section class="card" id="p3-8"><h3><span class="id">P3.8</span> Mitnahme: Harness für dein eigenes Repo</h3><p><strong>Wo:</strong> zu Hause oder an Tag 2, TUI im eigenen Repo, Agent <code>build</code>. Erweitert P3.3 um den Bau aus dem Repo.</p>
 <div class="box prompt"><button class="copy" type="button">Kopieren</button><pre>Hilf mir, den Harness für dieses Repo zu bauen. Zwei Phasen.
 
 Phase 1, Interview: Stell mir höchstens 6 Fragen mit dem question-Tool, die das Repo nicht beantworten kann: Team-Konventionen, was nie passieren darf, was Agents hier schon falsch gemacht haben, Review- und Release-Ablauf.
@@ -165,7 +150,7 @@ Für jede Zeile: welcher Fehler ohne sie passiert. Warte auf mein OK, dann schre
 <li>Dein Repo hat schon eine lange <code>CLAUDE.md</code>: <code>Übernimm daraus nur Zeilen, die den Test bestehen, und verweise in CLAUDE.md auf @AGENTS.md.</code></li>
 </ul></section>
 <h2 id="berholspur">Überholspur</h2>
-<section class="card" id="p3-10"><h3><span class="id">P3.10</span> Fundstück prüfen lassen</h3><p><strong>Wo:</strong> TUI, <code>/new</code>, <code>Shift+Tab</code> auf <code>plan</code>. Ersetze <code>&lt;Link&gt;</code> durch den Link zu deinem Fundstück.</p>
+<section class="card" id="p3-9"><h3><span class="id">P3.9</span> Fundstück prüfen lassen</h3><p><strong>Wo:</strong> TUI, <code>/new</code>, <code>Shift+Tab</code> auf <code>plan</code>. Ersetze <code>&lt;Link&gt;</code> durch den Link zu deinem Fundstück.</p>
 <div class="box prompt"><button class="copy" type="button">Kopieren</button><pre>Prüf dieses Fundstück, ohne etwas zu installieren oder auszuführen: &lt;Link&gt;
 Lies die Seite und, wenn es sie gibt, LICENSE und README. Antworte in drei Zeilen:
 1. Lizenz: welche, und dürften wir Dateien daraus in unser Repo kopieren?
@@ -204,7 +189,7 @@ Schritt 3, Doku: Nenne mir zu meinen Antworten die passenden Seiten der OpenCode
 
 Schritt 4, festhalten: Hänge an ~/opencode-kurs/mein-workflow.md einen Abschnitt &quot;## Block 3: Harness im Repo&quot; mit dem heutigen Datum an: meine Antworten in Stichpunkten und die Doku-Links. Gibt es die Datei schon, ergänze nur am Ende und ändere nichts darüber. Gibt es sie nicht, leg sie mit der Überschrift &quot;# Mein Workflow mit OpenCode&quot; an. Schreib nichts Geheimes hinein: keine Schlüssel, keine Passwörter, keine Kundendaten, keine internen Hostnamen oder Adressen. Habe ich so etwas gesagt, schreib stattdessen &lt;intern&gt;.
 
-Schritt 5, nächste Schritte: Sag mir zum Schluss genau 3 nächste Schritte, wie mein Harness entsteht: `AGENTS.md`, eine Ordner-`AGENTS.md`, ein Agent unter `.opencode/agents/` oder ein Command unter `.opencode/commands/`. Für den ganzen Bau verweise auf Prompt P3.9. Jeder Schritt nennt eine Datei oder einen Befehl, den ich morgen ausführen kann, und den Grund aus meinen Antworten. Schreib die 3 Schritte als Checkliste &quot;- [ ]&quot; unter &quot;### Nächste Schritte&quot; in denselben Abschnitt.
+Schritt 5, nächste Schritte: Sag mir zum Schluss genau 3 nächste Schritte, wie mein Harness entsteht: `AGENTS.md`, eine Ordner-`AGENTS.md`, ein Agent unter `.opencode/agents/` oder ein Command unter `.opencode/commands/`. Für den ganzen Bau verweise auf Prompt P3.8. Jeder Schritt nennt eine Datei oder einen Befehl, den ich morgen ausführen kann, und den Grund aus meinen Antworten. Schreib die 3 Schritte als Checkliste &quot;- [ ]&quot; unter &quot;### Nächste Schritte&quot; in denselben Abschnitt.
 
 Ändere keine andere Datei.</pre></div>
 <p><strong>Erwartetes Ergebnis:</strong> OpenCode liest die Datei (falls da), stellt dir 8 Fragen oder weniger, nennt passende Doku-Seiten und hängt einen Abschnitt <code>## Block 3: Harness im Repo</code> mit drei nächsten Schritten an <code>~/opencode-kurs/mein-workflow.md</code> an. Mit der Einstellungsdatei aus Block 1 fragt OpenCode vor dem Lesen und Schreiben dort nach (<code>external_directory</code>, Muster <code>~/opencode-kurs/*</code>), weil der Ordner außerhalb deines Repos liegt; vor <code>webfetch</code> fragt es ebenfalls (2.4.5, 06.12.). Freigeben mit "Allow once" oder "Allow always".</p>
