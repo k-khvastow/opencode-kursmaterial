@@ -67,16 +67,16 @@ footer{max-width:900px;margin:0 auto;padding:0 16px 32px;color:var(--mute);font-
 </head>
 <body>
 <header><div class="in"><h1>Prompts Block 4: Lange Läufe, Nachtstart</h1><div class="sub">Prompt-Bibliothek B4 · OpenCode Grundkurs · Kopierknopf rechts oben an jedem Prompt</div></div></header>
-<nav><div class="in"><a href="#p4-2b" class="chip">P4.2b</a>
-<a href="#p4-3b" class="chip">P4.3b</a>
-<a href="#p4-5a" class="chip">P4.5a</a>
-<a href="#p4-2c" class="chip">P4.2c</a>
-<a href="#p4-5b" class="chip">P4.5b</a>
+<nav><div class="in"><a href="#p4-1" class="chip">P4.1</a>
+<a href="#p4-2" class="chip">P4.2</a>
+<a href="#p4-3" class="chip">P4.3</a>
+<a href="#p4-4" class="chip">P4.4</a>
+<a href="#p4-5" class="chip">P4.5</a>
 <a href="#p4-w" class="chip">P4.W</a></div></nav>
 <main>
 <div class="intro"><p>Du arbeitest im TUI (<code>opencode</code>) mit dem günstigen Modell. Befehle für das Terminal (Worktree, <code>zweitmeinung.md</code>, Nachtstart) stehen im Workbook. Platzhalter stehen in <code>&lt;spitzen Klammern&gt;</code>. Kopieren mit dem Knopf, einfügen, Enter.</p></div>
 <h2 id="die-prompts">Die Prompts</h2>
-<section class="card" id="p4-2b"><h3><span class="id">P4.2b</span> <code>/goal</code> für dich</h3><p><strong>Wo:</strong> TUI im Worktree <code>../td-goal</code>, günstiges Modell (B4.2).</p>
+<section class="card" id="p4-1"><h3><span class="id">P4.1</span> <code>/goal</code> für dich</h3><p><strong>Wo:</strong> TUI im Worktree <code>../td-goal</code>, günstiges Modell (B4.2).</p>
 <div class="box prompt"><button class="copy" type="button">Kopieren</button><pre>/goal T-2006 aus kurs/aufgaben/backlog.md ist umgesetzt: GET /version liefert den Wert von ticketdesk.__version__ und dafür gibt es einen neuen Test. Beweis: die Ausgabe von .venv/bin/pytest -q tests/test_api.py und von git diff --stat. Bestehende Testdateien bleiben unverändert.</pre></div>
 <p>Warum <code>tests/test_api.py</code> und nicht alle Tests: Im Repo sind nach Block 3 zwei Tests absichtlich rot (T-1003 aus Block 3: Portal-Ausfall bekommt P3 statt P1; T-2001: SLA-Fälligkeit über Feiertage). Die fixt heute Nacht dein Agent. Ein Ziel "alles grün" würde hier nie erreicht.</p>
 <p><strong>Erwartetes Ergebnis:</strong> 3 bis 8 Runden, dann <code>Goal achieved</code>. Der Richter zitiert die pytest-Zeile, zum Beispiel <code>4 passed</code>. <code>git diff --stat</code> zeigt <code>src/ticketdesk/api.py</code> und <code>tests/test_api.py</code> (neue Testfunktion).</p>
@@ -86,7 +86,7 @@ footer{max-width:900px;margin:0 auto;padding:0 16px 32px;color:var(--mute);font-
 <li>Der Agent will einen bestehenden Test ändern: ablehnen und schreiben: <code>Bestehende Tests nicht ändern. Schreib eine neue Testfunktion für /version.</code></li>
 <li><code>Not making progress</code>: schreiben: <code>Zeig mir die Ausgabe von .venv/bin/pytest -q tests/test_api.py, dann mach den nächsten kleinen Schritt.</code> und <code>/goal resume</code>.</li>
 </ul></section>
-<section class="card" id="p4-3b"><h3><span class="id">P4.3b</span> Zweitmeinung zum <code>/goal</code>-Diff</h3><p><strong>Wo:</strong> TUI im Worktree <code>../td-goal</code>, Hauptmodell DeepSeek (B4.3).</p>
+<section class="card" id="p4-2"><h3><span class="id">P4.2</span> Zweitmeinung zum <code>/goal</code>-Diff</h3><p><strong>Wo:</strong> TUI im Worktree <code>../td-goal</code>, Hauptmodell DeepSeek (B4.3).</p>
 <p><strong>Voraussetzung:</strong> <code>.opencode/agents/zweitmeinung.md</code> aus dem Workbook im Worktree, TUI danach neu gestartet.</p>
 <div class="box prompt"><button class="copy" type="button">Kopieren</button><pre>Lass den Subagent zweitmeinung den Diff dieses Worktrees gegen main prüfen (git diff main). Gib mir seine Befunde unverändert weiter. Ändere selbst nichts.</pre></div>
 <p><strong>Erwartetes Ergebnis:</strong> Aufruf <code>subagent</code> mit <code>{"agent":"zweitmeinung", ...}</code>, in der Unter-Sitzung das Modell <code>claude-haiku-5-5</code>, Befunde nach Schwere mit Datei:Zeile, oder "keine Befunde". <code>git status</code> im Worktree unverändert.</p>
@@ -96,7 +96,7 @@ footer{max-width:900px;margin:0 auto;padding:0 16px 32px;color:var(--mute);font-
 <li><code>Model unavailable</code>: in <code>zweitmeinung.md</code> <code>model: opencode/qwen3.8-flash</code> eintragen, TUI neu starten.</li>
 <li>Zweitmeinung meldet "kann git diff nicht ausführen": Rechte-Block prüfen, die Zeile <code>git diff *</code> muss drinstehen.</li>
 </ul></section>
-<section class="card" id="p4-5a"><h3><span class="id">P4.5a</span> Nacht-Brief schreiben lassen</h3><p><strong>Wo:</strong> TUI im Repo-Ordner, günstiges Modell, Agent <code>build</code> (B4.5).</p>
+<section class="card" id="p4-3"><h3><span class="id">P4.3</span> Nacht-Brief schreiben lassen</h3><p><strong>Wo:</strong> TUI im Repo-Ordner, günstiges Modell, Agent <code>build</code> (B4.5).</p>
 <div class="box prompt"><button class="copy" type="button">Kopieren</button><pre>Schreib meinen Nacht-Brief nach briefs/nacht_&lt;name&gt;.md. Nimm kurs/vorlagen/nacht_brief.md als Vorlage und fülle jede Stelle in &lt;spitzen Klammern&gt;.
 Tickets in dieser Reihenfolge:
 1. zuerst die Tests, die heute rot sind: führe .venv/bin/pytest -q aus und nenne sie (T-1003 laut docs/richtlinien/priorisierung.md, T-2001 laut docs/richtlinien/sla.md)
@@ -112,12 +112,12 @@ Erfinde keine Tickets, Pfade oder Prüfkriterien. Ändere keine andere Datei.</p
 <li>Das Modell erfindet Prüfkriterien: <code>Nimm die Prüfkriterien wörtlich aus kurs/aufgaben/backlog.md.</code></li>
 </ul></section>
 <h2 id="berholspur">Überholspur</h2>
-<section class="card" id="p4-2c"><h3><span class="id">P4.2c</span> Ziel ohne Prüfbefehl</h3><p><strong>Wo:</strong> TUI im Worktree <code>../td-goal</code>, nach P4.2b (B4.2).</p>
+<section class="card" id="p4-4"><h3><span class="id">P4.4</span> Ziel ohne Prüfbefehl</h3><p><strong>Wo:</strong> TUI im Worktree <code>../td-goal</code>, nach P4.1 (B4.2).</p>
 <div class="box prompt"><button class="copy" type="button">Kopieren</button><pre>/goal T-2004 ist erledigt.</pre></div>
 <p>Vergleiche: Was akzeptiert der Richter jetzt als Beweis? Wie viele Runden braucht es? Danach <code>/goal clear</code>.</p>
 <p><strong>Erwartetes Ergebnis:</strong> Der Richter hat nur die Behauptung des Agents und urteilt schneller oder pausiert ohne Beleg.</p>
 <p><strong>Wenn es hakt:</strong> <code>Goal paused</code>: genau das ist die Lehre. <code>/goal clear</code> und weiter.</p></section>
-<section class="card" id="p4-5b"><h3><span class="id">P4.5b</span> <code>reviewer</code> prüft den Brief gegen C4</h3><p><strong>Wo:</strong> TUI im Repo-Ordner, gleiche Sitzung wie P4.5a (B4.5).</p>
+<section class="card" id="p4-5"><h3><span class="id">P4.5</span> <code>reviewer</code> prüft den Brief gegen C4</h3><p><strong>Wo:</strong> TUI im Repo-Ordner, gleiche Sitzung wie P4.3 (B4.5).</p>
 <div class="box prompt"><button class="copy" type="button">Kopieren</button><pre>Lass den Subagent reviewer briefs/nacht_&lt;name&gt;.md gegen diese Checkliste prüfen und gib je Punkt ok oder einen Befund in einem Satz:
 1. Tickets und Reihenfolge stehen fest. 2. Fertig-Definition je Ticket mit Testausgabe. 3. Ausgangslage der Tests notiert. 4. Erlaubte Befehle passen zum Agent nacht (.venv/bin/pytest, git status/diff/log/show/add/commit, ls, pwd). 5. Zeitgrenze, Budget, Anläufe pro Ticket. 6. Streichreihenfolge. 7. PROGRESS.md nach jedem Ticket. 8. Bestehende Tests nicht ändern. 9. Tabu-Dateien. 10. Nie fragen: was tun bei Unklarheit.</pre></div>
 <p><strong>Erwartetes Ergebnis:</strong> zehn Zeilen, ok oder Befund. Der <code>reviewer</code> ändert nichts (nur lesen, Rechte aus Block 2).</p>
