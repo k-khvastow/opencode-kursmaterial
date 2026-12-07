@@ -1,0 +1,132 @@
+{
+  // ============================================================================
+  // Deine OpenCode-Einstellungen (Vorlage Block 1, OpenCode 2.4.5, Stand 06.12.2026)
+  //
+  // Wohin:  ~/.config/opencode/opencode.jsonc  (gilt für alle deine Repos)
+  //         Ein Repo kann mit eigener opencode.jsonc einzelne Punkte überschreiben.
+  // Wie:    Jeder Abschnitt hat einen Standard (aktiv) und Presets (auskommentiert).
+  //         Preset wählen = Zeile mit // davor aktivieren, alte Zeile auskommentieren.
+  //         Die Datei bleibt dabei immer gültig. Prüfen: opencode debug config
+  // Nie:    Schlüssel in diese Datei. Die kommen über /connect.
+  // ============================================================================
+
+  "$schema": "https://opencode.ai/config.json",
+
+  // ---------------------------------------------------------------------------
+  // 1. Version
+  //    OpenCode ändert sich jede Woche. "update" wirkt nur in dieser globalen Datei.
+  // ---------------------------------------------------------------------------
+  "update": "disable",
+
+  // ---------------------------------------------------------------------------
+  // 2. Hauptmodell
+  //    Format: anbieter/modell. Was du hast, zeigt /models.
+  // ---------------------------------------------------------------------------
+  "model": "opencode/deepseek-v4.1-flash",          // günstig, für Routine
+  // "model": "opencode/claude-sonnet-5-5",         // stark, für schwere Aufgaben
+  // "model": "opencode/claude-sonnet-5-5#high",    // stark, mehr Denken (Variante)
+
+  // ---------------------------------------------------------------------------
+  // 3. Start-Agent
+  //    build darf ändern, plan nur lesen und planen. Wechsel im TUI: Shift+Tab
+  // ---------------------------------------------------------------------------
+  "default_agent": "build",
+  // "default_agent": "plan",   // vorsichtig: erst planen, dann selbst umschalten
+
+  // ---------------------------------------------------------------------------
+  // 4. Rechte (permissions)
+  //    Regel = action, resource, effect (allow, ask, deny).
+  //    Die LETZTE passende Regel gewinnt: Darum steht das Breite oben, Ausnahmen darunter.
+  // ---------------------------------------------------------------------------
+  "permissions": [
+    // Preset "Vorsichtig" (aktiv): Shell fragt, lesende Git-Befehle frei, Gefährliches nie
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "ls *", "effect": "allow" },
+    { "action": "shell", "resource": "pwd", "effect": "allow" },
+    // Dein Testbefehl, damit der Agent Tests ohne Rückfrage laufen lassen darf:
+    // { "action": "shell", "resource": "npm test *", "effect": "allow" },
+    // { "action": "shell", "resource": "pytest *", "effect": "allow" },
+    { "action": "shell", "resource": "git push *", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf *", "effect": "deny" },
+    { "action": "shell", "resource": "sudo *", "effect": "deny" },
+
+    // Ordner außerhalb des Repos: fragen (Standard wäre erlauben)
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+
+    // Web: fragen
+    { "action": "webfetch", "resource": "*", "effect": "ask" },
+    { "action": "websearch", "resource": "*", "effect": "ask" }
+
+    // Preset "Locker": statt der Shell-Zeilen oben nur diese (alles erlaubt außer Push):
+    // { "action": "shell", "resource": "*", "effect": "allow" },
+    // { "action": "shell", "resource": "git push *", "effect": "deny" },
+
+    // Preset "Nur lesen": zusätzlich ganz unten, dann ändert der Agent keine Datei:
+    // { "action": "edit", "resource": "*", "effect": "deny" },
+  ],
+
+  // ---------------------------------------------------------------------------
+  // 5. Harte Verbote (policies)
+  //    Gelten für jeden Agent, auch mit --auto, und lassen sich nicht freigeben.
+  // ---------------------------------------------------------------------------
+  "policies": [
+    { "action": "tool.use", "resource": "read:*.env", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*.env.*", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*.env.example", "effect": "allow" },
+    { "action": "tool.use", "resource": "read:*.pem", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*/.ssh/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*.env*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git push --force*", "effect": "deny" }
+  ],
+
+  // ---------------------------------------------------------------------------
+  // 6. Hilfs-Agents
+  //    title benennt Sitzungen, compaction fasst lange Gespräche zusammen.
+  //    Günstiges Modell reicht. Für lokale Setups: hier das lokale Modell eintragen.
+  // ---------------------------------------------------------------------------
+  "agents": {
+    "title": { "model": "opencode/deepseek-v4.1-flash" },
+    "compaction": { "model": "opencode/deepseek-v4.1-flash" }
+    // "compaction": { "model": "opencode/claude-sonnet-5-5" }   // bessere Zusammenfassungen
+  },
+
+  // ---------------------------------------------------------------------------
+  // 7. Kontext
+  // ---------------------------------------------------------------------------
+  // Zusätzliche Regeldateien neben AGENTS.md (Dateien, Globs oder URLs):
+  "instructions": [],
+  // "instructions": ["CONTRIBUTING.md", "docs/guidelines/*.md"],
+
+  // Lange Gespräche automatisch zusammenfassen:
+  "compaction": { "auto": true },
+  // "compaction": { "auto": true, "keep": { "tokens": 20000 }, "buffer": "20%" },
+  // "compaction": { "auto": false },   // nur von Hand mit /compact
+
+  // ---------------------------------------------------------------------------
+  // 8. Sicherheitsnetz
+  // ---------------------------------------------------------------------------
+  // Snapshots für /undo (nur in Git-Repos). Aus = /undo setzt keine Dateien zurück.
+  "snapshots": true,
+  // "snapshots": false,
+
+  // Formatter nach jeder Änderung (in Version 2 standardmäßig aus):
+  "formatter": false,
+  // "formatter": true,
+
+  // ---------------------------------------------------------------------------
+  // 9. Erweitern (Tag 2)
+  // ---------------------------------------------------------------------------
+  // MCP-Server: externe Werkzeuge. Liste im TUI: /mcps
+  "mcp": {
+    "servers": {
+      // "context7": { "type": "remote", "url": "https://mcp.context7.com/mcp" },
+      // "playwright": { "type": "local", "command": ["npx", "@playwright/mcp"] }
+    }
+  },
+
+  // Plugins: TypeScript-Pakete von npm. Liste im TUI: /plugins
+  "plugins": []
+  // "plugins": ["@mohak34/opencode-notifier@1.3.3"]   // Systemhinweis, wenn der Agent fertig ist oder fragt
+}

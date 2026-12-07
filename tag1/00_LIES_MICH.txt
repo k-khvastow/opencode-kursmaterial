@@ -1,0 +1,15 @@
+OpenCode Grundkurs: die smarte Claude-Alternative
+Materialordner Tag 1 (Montag, 07.12.2026), OpenCode 2.4.5
+
+01_Workbook_Tag1.pdf      Dein Arbeitsheft für Block 0 bis 4, Schritt für Schritt.
+02_Prompts/               Eine Seite je Block (im Browser öffnen). Jeder Prompt hat einen Kopierknopf.
+03_Folien_Tag1.pdf        Die Folien zum Nachlesen.
+vorlagen/                 Block 1: opencode.jsonc (nach ~/.config/opencode/) und cli.json.
+rettung/B3/               Fertige Harness-Dateien aus Block 3. Nur, wenn Kirill oder das Workbook es sagt.
+bausteine/B2/, B4/        Dieselben Dateien, die das Workbook mit "git checkout origin/..." holt.
+                          Zweiter Weg ohne Git: im Repo-Ordner  cp -R <Kursordner>/bausteine/B2/. .
+                          Achtung: .opencode/ ist ein versteckter Ordner (Finder: Cmd+Shift+Punkt).
+
+Das Übungs-Repo ticketdesk klonst du wie in der Einladungsmail beschrieben.
+Firma, Personen und Daten im Repo sind erfunden.
+Deinen Schlüssel bekommst du im Schlüssel-Handout. Er gehört nie in eine Datei im Repo.
