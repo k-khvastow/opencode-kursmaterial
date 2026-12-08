@@ -191,37 +191,59 @@ Zum Schluss: eine Tabelle mit den Spalten Aufgabe, Quelle (Lücke Nr., Datei:Zei
 <li>Keine passende Aufgabe im Backlog: <code>Schlag mir zwei kleine Aufgaben vor: einen fehlenden Test für eine Funktion ohne Test und eine Doku-Lücke in der README.</code></li>
 <li>OpenCode will die Aufgabe gleich selbst erledigen: <code>Nur die Aufträge schreiben. Erledigen machen die Worker.</code></li>
 </ul></section>
-<section class="card" id="p9-w"><h3><span class="id">P9.W</span> Dein Workflow: DevOps und Git</h3><p><strong>Wo:</strong> "Jetzt umsetzen". TUI in deinem eigenen Repo, günstiges Modell, Agent <code>build</code>. Die Datei <code>~/opencode-kurs/mein-workflow.md</code> liegt in deinem Home-Ordner, nicht im Repo. Jeder Block hängt einen Abschnitt an. Etwa 5 Minuten, etwa 1 Cent.</p>
-<div class="box prompt"><button class="copy" type="button">Kopieren</button><pre>Du interviewst mich zu meinem Arbeitsalltag beim Thema &quot;DevOps und Git&quot;: KI-Review vor dem Merge, Agents in der Pipeline, parallele Läufe in Worktrees, Zeitgrenzen und Kosten. Ziel: Ich weiß danach, wie ich Block 9 in meine Arbeit einbaue.
+<section class="card" id="p9-w"><h3><span class="id">P9.W</span> Dein Workflow: DevOps und Git</h3><p><strong>Wo:</strong> "Jetzt umsetzen". TUI in deinem eigenen Repo, günstiges Modell, Agent <code>build</code>. Die Datei <code>~/opencode-kurs/mein-workflow.md</code> liegt in deinem Home-Ordner, nicht im Repo. Jeder Block hängt einen Abschnitt an. Du beschreibst deinen Zielzustand für Merge Requests, der Agent sagt dir, welche GitLab-Einstellung oder welcher CI-Job ihn herstellt. Etwa 8 Minuten, etwa 1 bis 2 Cent.</p>
+<div class="box prompt"><button class="copy" type="button">Kopieren</button><pre>Du interviewst mich zu meinem Arbeitsalltag beim Thema &quot;DevOps und Git&quot;: KI-Review vor dem Merge, automatische Prüfungen im Merge Request, Agents in der Pipeline, parallele Läufe in Worktrees, Zeitgrenzen und Kosten. Ziel: Ich weiß danach, wie ich Block 9 in meine Arbeit einbaue und wie ich meinen GitLab-Ablauf so einstelle, dass meine Team-Regeln automatisch geprüft werden.
 
 Regeln für dich:
 - Stell alle Fragen mit dem question-Tool, eine nach der anderen, mit Antworten zum Auswählen und immer mit einer eigenen Antwort. Ist eine Antwort vage, hak einmal nach.
 - Sag mir bei jeder Phase, in welcher wir sind.
-- Du änderst nur ~/opencode-kurs/mein-workflow.md, sonst nichts.
+- Du änderst nur ~/opencode-kurs/mein-workflow.md, sonst nichts. Du änderst keine Datei im Repo und keine GitLab-Einstellung. Du berätst nur.
 
-Phase 1, lesen: Lies ~/opencode-kurs/mein-workflow.md, falls es die Datei gibt. Frag nichts, was dort schon steht, und bezieh dich darauf. Schau im Repo nach, ob es scripts/ki-review.sh (oder ein anderes Gate-Skript), einen CI-Job dafür und Dateien unter docs/auftraege/ gibt. Fass mir in höchstens 3 Zeilen zusammen, was du gefunden hast.
+Phase 1, lesen: Lies ~/opencode-kurs/mein-workflow.md, falls es die Datei gibt. Frag nichts, was dort schon steht, und bezieh dich darauf. Schau im Repo nach, ob es scripts/ki-review.sh (oder ein anderes Gate-Skript), eine .gitlab-ci.yml (oder .github/workflows/), CODEOWNERS und Dateien unter docs/auftraege/ gibt. Fass mir in höchstens 3 Zeilen zusammen, was du gefunden hast.
 
-Phase 2, Interview (höchstens 5 Fragen, lass weg, was schon beantwortet ist):
-1. Wie kommt Code bei euch heute in den Hauptbranch? &quot;Merge Request mit Review&quot;, &quot;Pair Programming&quot;, &quot;direkt&quot;, eigene.
-2. Was läuft dort schon automatisch? Mehrfachauswahl: &quot;Tests&quot;, &quot;Linter&quot;, &quot;Typprüfung&quot;, &quot;Security-Scan&quot;, &quot;Review-Pflicht&quot;, &quot;nichts&quot;.
-3. Wo würde ein KI-Review bei euch helfen, und wo würde es nur nerven? Hak einmal nach: &quot;Was davon ginge auch als normaler Test oder Linter?&quot;
-4. Welche Aufgaben würdest du mehreren Agents parallel geben, und wer merged?
-5. Wie viel darf ein Agent-Lauf in der Pipeline höchstens kosten und dauern, und wer erfährt einen Abbruch (Chat, Mail, Ticket)?
+Phase 2, Interview (höchstens 7 Fragen, lass weg, was schon beantwortet ist):
+1. Wo liegt euer Code? &quot;GitLab.com&quot;, &quot;GitLab auf eigenem Server&quot;, &quot;GitHub&quot;, eigene. Bei GitLab: Welcher Tarif? &quot;Free&quot;, &quot;Premium&quot;, &quot;Ultimate&quot;, &quot;weiß nicht&quot;.
+2. Wie kommt Code bei euch heute in den Hauptbranch? &quot;Merge Request mit Review&quot;, &quot;Pair Programming&quot;, &quot;direkt&quot;, eigene.
+3. Was läuft dort schon automatisch? Mehrfachauswahl: &quot;Tests&quot;, &quot;Linter&quot;, &quot;Typprüfung&quot;, &quot;Security-Scan&quot;, &quot;Review-Pflicht&quot;, &quot;nichts&quot;.
+4. Zielzustand: Was soll bei jedem Merge Request automatisch geprüft werden, bevor jemand mergen kann? Mehrfachauswahl: &quot;Branch-Name nach Muster&quot;, &quot;Ticketnummer in der Commit-Nachricht&quot;, &quot;Tests und Linter grün&quot;, &quot;Freigabe durch bestimmte Personen für bestimmte Dateien&quot;, &quot;KI-Review aus P9.1&quot;, &quot;kein direkter Push auf den Hauptbranch&quot;, eigene. Hak bei Mustern einmal nach: &quot;Wie genau, mit einem Beispiel?&quot; (zum Beispiel feature/T-123-kurz).
+5. Wo würde ein KI-Review bei euch helfen, und wo würde es nur nerven? Hak einmal nach: &quot;Was davon ginge auch als normaler Test oder Linter?&quot;
+6. Welche Aufgaben würdest du mehreren Agents parallel geben, und wer merged?
+7. Wie viel darf ein Agent-Lauf in der Pipeline höchstens kosten und dauern, und wer erfährt einen Abbruch (Chat, Mail, Ticket)?
 
-Phase 3, Doku: Nenne mir zu meinen Antworten passende Seiten aus dieser Liste, je mit einem Satz, warum. Keine anderen Links.
+Phase 3, Weg zum Zielzustand: Mach mir eine Tabelle mit einer Zeile je Punkt aus meinem Zielzustand. Spalten: Zielzustand | GitLab-Funktion | Tarif | Wo einstellen oder welche Datei | Ersatz ohne den Tarif.
+Nutze diese Bausteine, keine anderen:
+- Branch-Name und Commit-Nachricht nach Muster: Push Rules (Settings &gt; Repository &gt; Push rules, Regex in RE2-Syntax). Tarif Premium oder Ultimate. Ersatz auf Free: ein CI-Job, der im Merge Request $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME gegen das Muster prüft und sonst mit Exit 1 scheitert, plus &quot;Pipelines must succeed&quot;.
+- Prüfungen im Merge Request: Merge-Request-Pipeline, Jobs mit rules: if $CI_PIPELINE_SOURCE == &quot;merge_request_event&quot;. Tarif Free.
+- Mergen nur mit grüner Pipeline: Merge checks &quot;Pipelines must succeed&quot; (Settings &gt; Merge requests). Tarif Free. Achtung: ohne Pipeline kein Merge.
+- Kein direkter Push: Protected branches, Allowed to push &quot;No one&quot;. Tarif Free.
+- Freigabe durch bestimmte Personen für bestimmte Dateien: CODEOWNERS plus &quot;Require approval from code owners&quot; am geschützten Branch. Tarif Premium oder Ultimate. Ersatz auf Free: CODEOWNERS nur als Hinweis, Review-Pflicht im Team absprechen.
+- Regeln im Code: Linter oder Test als Job in der Merge-Request-Pipeline. Was sich schwer formalisieren lässt: das KI-Gate aus P9.1 als Job.
+Bei &quot;weiß nicht&quot; zum Tarif: zeig beide Wege. Bei GitHub: sag mir die entsprechenden Funktionen nur in Worten (Rulesets, Required status checks, CODEOWNERS), ohne Links, und schreib dazu &quot;nicht im Kurs geprüft&quot;.
+Für jeden Job, den ich brauche, zeig mir eine kurze Skizze für .gitlab-ci.yml (höchstens 10 Zeilen), nur zum Lesen. Schreib sie nicht ins Repo.
+
+Phase 4, Doku: Nenne mir zu meinen Antworten passende Seiten aus dieser Liste, je mit einem Satz, warum. Keine anderen Links. Steht oben auf einer GitLab-Seite ein Tarif (Tier), der von Phase 3 abweicht, gilt die Seite.
+- https://docs.gitlab.com/ci/pipelines/merge_request_pipelines/ (Pipelines, die im Merge Request laufen)
+- https://docs.gitlab.com/ci/jobs/job_rules/ (wann ein Job läuft, rules mit if)
+- https://docs.gitlab.com/ci/variables/predefined_variables/ (Branch-Name und andere Werte im Job)
+- https://docs.gitlab.com/user/project/merge_requests/auto_merge/ (Pipelines must succeed, Mergen nur mit grüner Pipeline)
+- https://docs.gitlab.com/user/project/repository/push_rules/ (Branch-Name und Commit-Nachricht per Regex)
+- https://docs.gitlab.com/user/project/repository/branches/protected/ (wer pushen und mergen darf)
+- https://docs.gitlab.com/user/project/codeowners/ (Freigabe je Datei oder Ordner)
+- https://docs.gitlab.com/user/project/merge_requests/approvals/rules/ (wie viele und welche Freigaben)
 - https://opencode.ai/docs/cli/commands/ (opencode run mit --format json, --agent, --file, --archived)
 - https://opencode.ai/docs/agents/ (ein Prüfer-Agent mit eigenen Rechten)
 - https://opencode.ai/docs/permissions/ (was ein Lauf ohne Rückfrage darf)
 - https://opencode.ai/docs/config/ (Agents und Rechte in einer Datei, Einstellungen aus der Umgebung)
 
-Phase 4, festhalten: Hänge an ~/opencode-kurs/mein-workflow.md einen Abschnitt &quot;## Block 9: DevOps und Git&quot; mit dem heutigen Datum an: meine Antworten in Stichpunkten, die Doku-Links und unter &quot;### Nächste Schritte&quot; genau 3 Schritte als Checkliste &quot;- [ ]&quot;. Jeder Schritt nennt eine Datei oder einen Befehl, den ich morgen in diesem Repo ausführen kann, und den Grund aus meinen Antworten. Mindestens ein Schritt betrifft das Gate (zum Beispiel: CI-Job auf einem Branch committen, Secret-Namen mit dem Team klären, Budget am Schlüssel setzen, CODEOWNERS auf Skript und CI-Job), mindestens einer die parallelen Läufe (zum Beispiel: nächste Runde mit drei Lücken). Gibt es die Datei schon, ergänze nur am Ende und ändere nichts darüber. Gibt es sie nicht, leg sie mit der Überschrift &quot;# Mein Workflow mit OpenCode&quot; an. Nichts Geheimes: keine Schlüssel, Passwörter, Secret-Werte, Kundendaten, internen Hostnamen. Habe ich so etwas gesagt, schreib &lt;intern&gt;.
+Phase 5, festhalten: Hänge an ~/opencode-kurs/mein-workflow.md einen Abschnitt &quot;## Block 9: DevOps und Git&quot; mit dem heutigen Datum an: meine Antworten in Stichpunkten, die Tabelle aus Phase 3, die Doku-Links und unter &quot;### Nächste Schritte&quot; genau 4 Schritte als Checkliste &quot;- [ ]&quot;. Jeder Schritt nennt eine Datei, eine Einstellung in GitLab oder einen Befehl, den ich morgen ausführen kann, und den Grund aus meinen Antworten. Mindestens ein Schritt stellt einen Punkt meines Zielzustands her (zum Beispiel: Push Rule mit diesem Regex, Job branch-name auf einem Branch committen und Merge Request öffnen, Pipelines must succeed anschalten), mindestens einer betrifft das KI-Gate (zum Beispiel: CI-Job auf einem Branch committen, Secret-Namen mit dem Team klären, Budget am Schlüssel setzen, CODEOWNERS auf Skript und CI-Job), mindestens einer die parallelen Läufe (zum Beispiel: nächste Runde mit drei Lücken). Braucht ein Schritt Maintainer-Rechte oder einen anderen Tarif, schreib dazu, wen ich fragen muss. Gibt es die Datei schon, ergänze nur am Ende und ändere nichts darüber. Gibt es sie nicht, leg sie mit der Überschrift &quot;# Mein Workflow mit OpenCode&quot; an. Nichts Geheimes: keine Schlüssel, Passwörter, Secret-Werte, Kundendaten, internen Hostnamen. Habe ich so etwas gesagt, schreib &lt;intern&gt;.
 
-Zum Schluss: eine Tabelle &quot;was kam woher&quot; mit den Spalten Eintrag, Quelle (meine Antwort, Datei im Repo, mein-workflow.md).</pre></div>
-<p><strong>Erwartetes Ergebnis:</strong> OpenCode liest die Datei (Frage <code>external_directory</code> für <code>~/opencode-kurs/*</code>, "Allow always", 2.4.5, 07.12.), stellt höchstens 5 Fragen, nennt 2 bis 4 Doku-Seiten und hängt <code>## Block 9: DevOps und Git</code> mit drei <code>- [ ]</code> an. Doku-Links am 07.12. aufgerufen (Seiten vorhanden, Inhalt passend, Block 9 v1.1).</p>
+Zum Schluss: eine Tabelle &quot;was kam woher&quot; mit den Spalten Eintrag, Quelle (meine Antwort, Datei im Repo, mein-workflow.md, Bausteine aus Phase 3).</pre></div>
+<p><strong>Erwartetes Ergebnis:</strong> OpenCode liest die Datei (Frage <code>external_directory</code> für <code>~/opencode-kurs/*</code>, "Allow always", 2.4.5, 07.12.), stellt höchstens 7 Fragen, zeigt die Tabelle Zielzustand zu GitLab-Funktion mit Tarif, nennt 3 bis 6 Doku-Seiten und hängt <code>## Block 9: DevOps und Git</code> mit vier <code>- [ ]</code> an. OpenCode-Links am 07.12. aufgerufen, GitLab-Links am 08.12.2026 aufgerufen (alle erreichbar). Tarife laut docs.gitlab.com, 08.12.2026: Push Rules und Code-Owner-Freigabe Premium und Ultimate, Merge-Request-Pipelines, "Pipelines must succeed" und Protected branches auch Free.</p>
 <p><strong>Wenn es hakt:</strong></p>
 <ul>
 <li>Die Freigabe für <code>~/opencode-kurs/</code> abgelehnt: Prompt noch einmal, bei der Frage freigeben.</li>
 <li>Das Modell stellt alle Fragen auf einmal: auch gut, der Reihe nach beantworten.</li>
+<li>Der Agent will .gitlab-ci.yml oder Einstellungen selbst ändern: Ablehnen. <code>Nur beraten, schreib die Skizze in mein-workflow.md.</code></li>
 <li>Der Abschnitt hat die alte Datei überschrieben: <code>/undo</code>, dann <code>Ergänze nur am Ende von ~/opencode-kurs/mein-workflow.md, ändere nichts darüber.</code></li>
 </ul></section>
 </main>
