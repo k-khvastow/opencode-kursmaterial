@@ -1,0 +1,4 @@
+# Was in den Index kommt: ein Muster pro Zeile, relativ zum Ordner. ! schließt aus.
+# Übungsdaten Block 8: alles erfunden, darf zum Modellanbieter.
+README.md
+docs/**/*.md

@@ -11,6 +11,8 @@ b7-mcp/                   Block 7: Übungsordner mit SQLite-Datenbank und Muster
                           Kopiere ihn nach ~/opencode-kurs/b7-mcp, wie das Workbook sagt.
 
 bausteine/B8/rag/         Block 8: RAG-Baukasten (Index, Suche, Messung, MCP-Server doku). Das Workbook sagt, wohin kopieren.
+bausteine/B8/rag-uebung/  Block 8: Übungsordner mit erfundener Doku (Hafenblick) und fertigen Goldfragen.
+                          Kopiere ihn nach ~/opencode-kurs/rag-uebung, wie das Workbook sagt.
 
 Heute arbeitest du in deinem eigenen Repo. Alles, was du baust, entsteht dort.
 
