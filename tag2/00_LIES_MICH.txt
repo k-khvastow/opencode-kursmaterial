@@ -14,6 +14,9 @@ bausteine/B8/rag/         Block 8: RAG-Baukasten (Index, Suche, Messung, MCP-Ser
 bausteine/B8/rag-uebung/  Block 8: Übungsordner mit erfundener Doku (Hafenblick) und fertigen Goldfragen.
                           Kopiere ihn nach ~/opencode-kurs/rag-uebung, wie das Workbook sagt.
 
+bausteine/B9/kanarie.env  Block 9: Testdatei mit ausgedachtem Wert für die fünf Seitentüren.
+                          In dein Repo kopieren (oder mit echo anlegen, wie das Workbook sagt), danach wieder löschen.
+
 Heute arbeitest du in deinem eigenen Repo. Alles, was du baust, entsteht dort.
 
 Deine Antworten aus den Workflow-Interviews liegen in ~/opencode-kurs/mein-workflow.md (dein Home-Ordner).
