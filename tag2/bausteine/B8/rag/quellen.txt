@@ -1,0 +1,4 @@
+# Was in den Index kommt: ein Muster pro Zeile, relativ zum Repo. ! schließt aus.
+# Nur, was du zum Modellanbieter schicken darfst: Treffer landen im Chat.
+README.md
+docs/**/*.md

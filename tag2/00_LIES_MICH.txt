@@ -1,0 +1,19 @@
+OpenCode Grundkurs: die smarte Claude-Alternative
+Materialordner Tag 2 (Dienstag, 08.12.2026), OpenCode 2.4.5
+
+01_Workbook_Tag2.pdf      Dein Arbeitsheft für Block 5 bis 10 und den Abschluss, Schritt für Schritt.
+02_Prompts/               Eine Seite je Block (im Browser öffnen). Jeder Prompt hat einen Kopierknopf.
+                          Die Interview-Prompts (P5.W bis P10.W, PT.W) laufen nur im TUI, nicht mit "opencode run".
+03_Folien_Tag2.pdf        Die Folien zum Nachlesen.
+vorlagen/                 Block 6: Meta-Prompts zum Mitnehmen.
+
+b7-mcp/                   Block 7: Übungsordner mit SQLite-Datenbank und Musterlösungen (Python, Java).
+                          Kopiere ihn nach ~/opencode-kurs/b7-mcp, wie das Workbook sagt.
+
+bausteine/B8/rag/         Block 8: RAG-Baukasten (Index, Suche, Messung, MCP-Server doku). Das Workbook sagt, wohin kopieren.
+
+Heute arbeitest du in deinem eigenen Repo. Alles, was du baust, entsteht dort.
+
+Deine Antworten aus den Workflow-Interviews liegen in ~/opencode-kurs/mein-workflow.md (dein Home-Ordner).
+Schick nur Code und Daten an den Modellanbieter, die du schicken darfst.
+Schlüssel stehen im Handout. Sie gehören nie in eine Datei im Repo.

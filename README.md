@@ -51,7 +51,21 @@ cp -R ~/opencode-kursmaterial/tag1/bausteine/B2/. .
 
 Achtung: `.opencode/` ist ein versteckter Ordner (Finder: Cmd+Shift+Punkt).
 
-Tag 2 kommt am 08.12. als `tag2/` dazu.
+```
+tag2/
+  01_Workbook_Tag2.pdf   Dein Arbeitsheft für Block 5 bis 10 und den Abschluss
+  02_Prompts/            Eine Seite je Block, im Browser öffnen, jeder Prompt mit Kopierknopf
+  03_Folien_Tag2.pdf     Die Folien zum Nachlesen
+  vorlagen/              Block 6: Meta-Prompts zum Mitnehmen
+  b7-mcp/                Block 7: Übungsordner mit SQLite-Datenbank und Musterlösungen (Python, Java)
+  bausteine/B8/rag/      Block 8: RAG-Baukasten
+```
+
+Tag 2 arbeitest du in deinem eigenen Repo, nicht im ticketdesk. Den Block-7-Ordner kopierst du so:
+
+```bash
+mkdir -p ~/opencode-kurs && cp -R ~/opencode-kursmaterial/tag2/b7-mcp ~/opencode-kurs/
+```
 
 ## Wichtig
 
